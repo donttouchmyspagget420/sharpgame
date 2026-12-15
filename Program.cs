@@ -3,11 +3,14 @@ using System.Numerics;
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-app.MapGet("/x={x}&y={y}", calc);
+app.MapGet("/madiamangeldiuly671_gmail_com", calc);
 
 app.Run();
 
-static string calc(string x, string y) {
+static string calc(string? x, string? y) {
+  if (x== null || y == null){
+    return "NaN";
+  }
   BigInteger num1,num2; 
   try
   {
