@@ -3,15 +3,11 @@ let container = document.getElementById("container");
 let moves = ["rock", "paper", "scissor"];
 
 for (i = 0; i < moves.length; i++) {
-  let str = `<button type='button' class='list-group-item list-group-item-action'>${moves[i]}</button>`;
+  let str = `
+<div>
+<input type="radio" class="btn-check" name="move" id="btn-check${i}" autocomplete="off">
+<label class="btn btn-inline-white" for="btn-check${i}">${moves[i]}</label>
+</div>`;
 
   list.innerHTML += str;
-}
-
-function lock(btn) {
-  let num = Math.floor(Math.random() * moves.length);
-
-  btn.disabled = true;
-
-  container.innerHTML += moves[num];
 }
