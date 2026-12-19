@@ -1,12 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Cryptography;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSession();
 
 var app = builder.Build();
 
 app.UseSession();
 
-string[] moves = ["rock", "paper", "scissor"];
+string[] moves = ["rock", "scissor", "paper"];
 
 app.UseStaticFiles();
 
@@ -16,12 +20,36 @@ app.MapGet("/", () =>
     return Results.File(path, "text/html");
 });
 
-app.MapPost("/play", ([FromForm] string move) =>
+app.MapPost("/", (HttpContext context) =>
 {
-    string servMove;
-    int rand = Random.Shared.Next(moves.Length);
+    int rand = RandomNumberGenerator.GetInt32(moves.Length);
+    byte[] key = RandomNumberGenerator.GetBytes(32);
+    byte[] move = Encoding.UTF8.GetBytes(moves[rand]);
 
-    servMove = moves[rand];
+    byte[] commitment = HMACSHA256.HashData(key, move);
+
+    context.Session.Set("key", key);
+    context.Session.SetString("move", moves[rand]);
+    context.Session.Set("commitment", commitment);
+
+    return Results.Ok(new { commitment = commitment });
+});
+
+app.MapGet("/play", () =>
+{
+    var path = Path.Combine(app.Environment.WebRootPath, "play.html");
+    return Results.File(path, "text/html");
+});
+
+
+app.MapPost("/play", (HttpContext context, [FromForm] string move) =>
+{
+    string servMove = context.Session.GetString("move");
+
+    if (servMove == null)
+    {
+        return Results.Problem(title: "no active round");
+    }
 
     int player = -1, server = -1;
 
@@ -40,14 +68,21 @@ app.MapPost("/play", ([FromForm] string move) =>
 
     if (player < 0 || server < 0)
     {
-        Results.Problem(title: "bad move");
+        return Results.Problem(title: "bad move");
     }
 
 
     int status = calculateWinner(player, server);
 
-    Results.Ok(new { status = status, servMove = servMove, move = move });
+    return Results.Ok(new { status = status, servMove = servMove, move = move, key = context.Session.Get("key") });
 });
+
+app.MapGet("/settings", () =>
+{
+    var path = Path.Combine(app.Environment.WebRootPath, "settings.html");
+    return Results.File(path, "text/html");
+});
+
 
 app.Run();
 
