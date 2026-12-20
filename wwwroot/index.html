@@ -13,13 +13,10 @@
   </head>
   <body>
     <div class="container" id="container">
-      <form method="post" action="/play">
-        <div class="flex" id="list-main"></div>
-
-        <div class="mt-5 text-center">
-          <input type="submit" class="btn btn-success" value="Lock the move" />
-        </div>
-      </form>
+      <button
+        class="btn btn-inline-white"
+        onclick="sendRoundRequest()"
+      ></button>
     </div>
 
     <script src="script.js"></script>

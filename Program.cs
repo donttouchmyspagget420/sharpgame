@@ -41,6 +41,12 @@ app.MapGet("/play", () =>
     return Results.File(path, "text/html");
 });
 
+app.MapGet("/results", () =>
+{
+    var path = Path.Combine(app.Environment.WebRootPath, "results.html");
+    return Results.File(path, "text/html");
+});
+
 
 app.MapPost("/play", (HttpContext context, [FromForm] string move) =>
 {

@@ -1,13 +1,81 @@
-let list = document.getElementById("list-main");
-let container = document.getElementById("container");
 let moves = ["rock", "paper", "scissor"];
 
-for (i = 0; i < moves.length; i++) {
-  let str = `
-<div>
-<input type="radio" class="btn-check" name="move" id="btn-check${i}" autocomplete="off">
-<label class="btn btn-inline-white" for="btn-check${i}">${moves[i]}</label>
-</div>`;
+async function sendRoundRequest() {
+  const response = await fetch("/", {
+    method: "POST",
+  });
 
-  list.innerHTML += str;
+  const data = await response.json();
+  localStorage.setItem("commitment", data["commitment"]);
+  window.location.href = "/play";
+}
+
+function listMoves() {
+  let list = document.getElementById("list-main");
+  let comm = document.getElementById("commitment");
+
+  for (i = 0; i < moves.length; i++) {
+    let str = `
+<button class="btn btn-inline-white item-btn" data-value="${moves[i]}">${moves[i]}</button>
+`;
+    list.innerHTML += str;
+  }
+
+  comm.textContent = localStorage.getItem("commitment");
+}
+
+async function submitMove() {
+  let list = document.getElementById("list-main");
+
+  let selectedMove = null;
+
+  list.addEventListener("click", (event) => {
+    const item = event.target.closest(".item-btn");
+    if (!item) return;
+
+    selectedMove = item.dataset.value;
+
+    document
+      .querySelectorAll(".item-btn")
+      .forEach((el) => el.classList.remove("active"));
+    item.classList.add("active");
+  });
+
+  if (!selectedMove) {
+    alert("Pick an item first!");
+    return;
+  }
+
+  let response = await fetch("/play", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ move: selectedMove }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Server error: ${response.status}`);
+  }
+
+  let data = await response.json();
+
+  localStorage.setItem("status", data["status"]);
+  localStorage.setItem("servMove ", data["servMove"]);
+  localStorage.setItem("move ", data["move"]);
+  localStorage.setItem("key", data["key"]);
+}
+
+function results() {
+  let move = document.getElementById("move");
+  let servMove = document.getElementById("servMove");
+  let status = document.getElementById("status");
+  let key = document.getElementById("key");
+  let commitment = document.getElementById("commitment");
+
+  move.textContent = localStorage.getItem("move");
+  servMove.textContent = localStorage.getItem("servMove");
+  status.textContent = localStorage.getItem("status");
+  key.textContent = localStorage.getItem("key");
+  commitment.textContent = localStorage.getItem("commitment");
 }
