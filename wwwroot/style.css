@@ -1,0 +1,55 @@
+body {
+  min-height: 100vh;
+  background: #0f1218;
+}
+
+#container {
+  max-width: 760px;
+}
+
+#list-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.item-btn {
+  min-width: 110px;
+}
+
+.item-btn.active {
+  background: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+
+code {
+  color: #9ecbff;
+  word-break: break-all;
+}
+
+.move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.move-row {
+  background: #161b24;
+}
+
+.move-row.dragging {
+  opacity: 0.45;
+}
+
+.move-row.drag-over {
+  border-color: #198754 !important;
+}
+
+.drag-handle {
+  cursor: grab;
+  user-select: none;
+  color: #8b98ab;
+  line-height: 1;
+}

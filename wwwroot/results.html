@@ -9,22 +9,44 @@
       integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="/style.css" />
     <title>RPC#</title>
   </head>
   <body>
-    <div class="container" id="container">
-      <h2>Your Move Was:</h2>
-      <div id="move"></div>
-      <h2>Our Move Was:</h2>
-      <div id="servMove"></div>
-      <h2>Results:</h2>
-      <div id="status"></div>
+    <div class="container py-4" id="container">
+      <h1 class="h3 mb-3">Result</h1>
 
-      <div>
-        <p>
-          You can verify that we didnt cheat with this: <i id="commitment"></i>
-        </p>
-        <p>The key: <i id="key"></i></p>
+      <div class="card bg-dark border-secondary">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="text-secondary small">Your move</div>
+              <div id="move" class="fs-5"></div>
+            </div>
+            <div class="col-md-4">
+              <div class="text-secondary small">Computer's move</div>
+              <div id="servMove" class="fs-5"></div>
+            </div>
+            <div class="col-md-4">
+              <div class="text-secondary small">Result</div>
+              <div id="status" class="fs-5"></div>
+            </div>
+          </div>
+
+          <hr class="border-secondary" />
+
+          <p class="small mb-1">Commitment: <code id="commitment"></code></p>
+          <p class="small mb-1">Key (plain text): <code id="key"></code></p>
+          <p class="small text-secondary mb-1">
+            Verify yourself: HMAC-SHA256(computer's move, key as plain text)
+            should equal the commitment in hex.
+          </p>
+
+          <div class="mt-4 d-flex flex-wrap gap-2">
+            <a href="/" class="btn btn-success">Play again</a>
+            <a href="/settings" class="btn btn-outline-secondary">Settings</a>
+          </div>
+        </div>
       </div>
     </div>
 

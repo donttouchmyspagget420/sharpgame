@@ -9,13 +9,27 @@
       integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="/style.css" />
     <title>RPC#</title>
   </head>
   <body>
-    <div class="container" id="container">
-      <button class="btn btn-inline-white" onclick="sendRoundRequest()">
-        start the round
-      </button>
+    <div class="container py-5" id="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">RPC#</h1>
+        <a class="btn btn-outline-secondary btn-sm" href="/settings">Settings</a>
+      </div>
+
+      <div class="card bg-dark border-secondary">
+        <div class="card-body text-center py-5">
+          <h2 class="h4 mb-2">Rock · Paper · Scissors</h2>
+          <p class="text-secondary mb-4">
+            Pick your move, then check the computer's move with HMAC.
+          </p>
+          <button class="btn btn-success btn-lg" onclick="sendRoundRequest()">
+            Start the round
+          </button>
+        </div>
+      </div>
     </div>
 
     <script src="script.js"></script>

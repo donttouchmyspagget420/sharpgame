@@ -9,20 +9,31 @@
       integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="/style.css" />
     <title>RPC#</title>
   </head>
   <body>
-    <div class="container" id="container">
-      <div class="flex" id="list-main"></div>
-
-      <div class="mt-5 text-center">
-        <button class="btn btn-success" onclick="submitMove()">
-          Lock the move
-        </button>
+    <div class="container py-4" id="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Choose your move</h1>
+        <a class="btn btn-outline-secondary btn-sm" href="/settings">Settings</a>
       </div>
 
-      <div>
-        You can verify that we didnt cheat with this: <i id="commitment"></i>
+      <div class="card bg-dark border-secondary">
+        <div class="card-body">
+          <div class="flex" id="list-main"></div>
+
+          <div class="mt-5 text-center">
+            <button class="btn btn-success" onclick="submitMove()">
+              Lock the move
+            </button>
+          </div>
+
+          <div class="mt-4 small text-secondary text-center">
+            You can verify that we didn't cheat with this commitment:
+            <code id="commitment"></code>
+          </div>
+        </div>
       </div>
     </div>
 

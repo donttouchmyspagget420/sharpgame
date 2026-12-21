@@ -9,20 +9,42 @@
       integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="/style.css" />
     <title>RPC#</title>
   </head>
   <body>
-    <div class="container" id="container">
-      <form method="post" action="/play">
-        <div class="flex" id="list-main"></div>
+    <div class="container py-4" id="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Moves &amp; order</h1>
+        <a class="btn btn-outline-secondary btn-sm" href="/">Back to game</a>
+      </div>
 
-        <div class="mt-5 text-center">
-          <input type="submit" class="btn btn-success" value="Lock the move" />
+      <p class="small text-secondary">
+        Drag to reorder. With N moves, each move beats the (N − 1) / 2 moves
+        before it in the list, wrapping around. Use an odd number of moves, at
+        least 3.
+      </p>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <span id="settings-hint" class="small text-warning"></span>
+        <div class="d-flex gap-2">
+          <button id="add-move-btn" type="button" class="btn btn-outline-success btn-sm">
+            + Add move
+          </button>
+          <button id="save-moves-btn" type="button" class="btn btn-success btn-sm" disabled>
+            Save moves
+          </button>
         </div>
-      </form>
+      </div>
+
+      <ul id="settings-list" class="move-list list-unstyled mb-0"></ul>
+      <div id="settings-message" class="small mt-2"></div>
     </div>
 
     <script src="script.js"></script>
+    <script>
+      loadSettings();
+    </script>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
