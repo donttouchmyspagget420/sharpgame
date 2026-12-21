@@ -1,9 +1,10 @@
-using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 
 var app = builder.Build();
@@ -28,9 +29,9 @@ app.MapPost("/", (HttpContext context) =>
 
     byte[] commitment = HMACSHA256.HashData(key, move);
 
-    context.Session.Set("key", key);
+    context.Session.SetString("key", Convert.ToHexString(key).ToLowerInvariant());
     context.Session.SetString("move", moves[rand]);
-    context.Session.Set("commitment", commitment);
+    context.Session.SetString("commitment", Convert.ToHexString(commitment).ToLowerInvariant());
 
     return Results.Ok(new { commitment = commitment });
 });
@@ -48,9 +49,16 @@ app.MapGet("/results", () =>
 });
 
 
-app.MapPost("/play", (HttpContext context, [FromForm] string move) =>
+app.MapPost("/play", (HttpContext context, JsonElement body) =>
 {
-    string servMove = context.Session.GetString("move");
+    string? move = body.GetProperty("move").GetString();
+
+    if (string.IsNullOrWhiteSpace(move))
+    {
+        return Results.Problem(title: "move is required");
+    }
+
+    string? servMove = context.Session.GetString("move");
 
     if (servMove == null)
     {
@@ -78,7 +86,7 @@ app.MapPost("/play", (HttpContext context, [FromForm] string move) =>
     }
 
 
-    int status = calculateWinner(player, server);
+    string status = calculateWinner(player, server);
 
     return Results.Ok(new { status = status, servMove = servMove, move = move, key = context.Session.Get("key") });
 });
@@ -92,7 +100,7 @@ app.MapGet("/settings", () =>
 
 app.Run();
 
-int calculateWinner(int player, int server)
+string calculateWinner(int player, int server)
 {
     // is odd and >= 3
     int len = moves.Length;
@@ -104,17 +112,17 @@ int calculateWinner(int player, int server)
     if (diff == 0)
     {
         //draw
-        return 0;
+        return "draw";
     }
     else if (diff >= p)
     {
         //W player
-        return 1;
+        return "you won";
     }
     else
     {
         //L player
-        return -1;
+        return "you lose";
     }
 }
 

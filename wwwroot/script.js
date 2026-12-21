@@ -1,4 +1,4 @@
-let moves = ["rock", "paper", "scissor"];
+let moves = ["rock", "scissor", "paper"];
 
 async function sendRoundRequest() {
   const response = await fetch("/", {
@@ -22,23 +22,22 @@ function listMoves() {
   }
 
   comm.textContent = localStorage.getItem("commitment");
-}
-
-async function submitMove() {
-  let list = document.getElementById("list-main");
-
-  let selectedMove = null;
 
   list.addEventListener("click", (event) => {
     const item = event.target.closest(".item-btn");
-    if (!item) return;
-
-    selectedMove = item.dataset.value;
-
+    if (!item || !list.contains(item)) return;
     document
       .querySelectorAll(".item-btn")
       .forEach((el) => el.classList.remove("active"));
     item.classList.add("active");
+  });
+}
+
+async function submitMove() {
+  let selectedMove = null;
+
+  document.querySelectorAll(".item-btn").forEach((el) => {
+    if (el.classList.contains("active")) selectedMove = el.dataset.value;
   });
 
   if (!selectedMove) {
@@ -55,15 +54,18 @@ async function submitMove() {
   });
 
   if (!response.ok) {
-    throw new Error(`Server error: ${response.status}`);
+    alert(`Server error: ${response.status}`);
+    return;
   }
 
   let data = await response.json();
 
   localStorage.setItem("status", data["status"]);
-  localStorage.setItem("servMove ", data["servMove"]);
-  localStorage.setItem("move ", data["move"]);
+  localStorage.setItem("servMove", data["servMove"]);
+  localStorage.setItem("move", data["move"]);
   localStorage.setItem("key", data["key"]);
+
+  window.location.href = "/results";
 }
 
 function results() {
